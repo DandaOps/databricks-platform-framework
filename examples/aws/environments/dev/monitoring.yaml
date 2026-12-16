@@ -1,0 +1,3 @@
+log_delivery:
+  enabled: false                  # audit logs → S3 (bucket + role here, registration in 3-registration)
+  bucket: pure-dev-audit-logs

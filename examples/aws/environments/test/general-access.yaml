@@ -1,0 +1,8 @@
+# Inbound PrivateLink through the account-level / custom URL (custom URLs: Public Preview), e.g. stable
+# URLs of disaster recovery: General Access interface endpoint in the PrivateLink endpoint subnets
+# (networking.yaml privatelink.enabled), registered with the account in 3-registration.
+general_access:
+  enabled: false
+  service_name: null                  # regional "General Access (including REST API)" service (docs: resources/ip-domain-region)
+  account_host: null                  # <name>.databricks.com → Route 53 private zone in this VPC (null = your DNS)
+  allowed_cidrs: null                 # clients on 443 (null = vpc_cidr)

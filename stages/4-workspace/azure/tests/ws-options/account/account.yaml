@@ -1,0 +1,6 @@
+customer: pure
+cloud: azure
+databricks_account_id: "00000000-0000-0000-0000-000000000000"
+state_storage_account: stpuretfstate
+state_bucket: pure-tfstate-111111111111
+region: eu-central-1

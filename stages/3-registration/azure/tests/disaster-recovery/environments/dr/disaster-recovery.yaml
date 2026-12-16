@@ -1,0 +1,8 @@
+disaster_recovery:
+  enabled: true
+  primary: prod
+  replicate_workspace_assets: true
+  stable_url: true
+  catalogs: [sales, finance]
+  serverless_private_endpoints: true
+  replica_prefix: replica-prod/

@@ -1,0 +1,5 @@
+policies:
+  sales:
+    node_types: [m6i.xlarge]
+    max_workers: 2
+warehouses: {}

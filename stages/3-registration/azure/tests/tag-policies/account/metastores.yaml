@@ -1,0 +1,20 @@
+metastores:
+  pure-westeurope:
+    region: westeurope
+    governance_env: prod
+    deployer_features: [connections, service_credentials, sharing]
+    system_tables:
+      grants:
+        platform-admins: [billing, access, compute, lakeflow, query]
+        data-engineers: [lakeflow]
+      enable: [data_quality_monitoring]
+    artifact_allowlist:
+      INIT_SCRIPT: [/Volumes/prod_shared/ops/init/]
+      LIBRARY_MAVEN: [com.example:]
+    tag_policies:
+      cost-center:
+        description: Cost center for chargeback
+        values: [cc-100, cc-200]
+        assigners: [data-engineers]
+        managers: [platform-admins]
+      pii: {}

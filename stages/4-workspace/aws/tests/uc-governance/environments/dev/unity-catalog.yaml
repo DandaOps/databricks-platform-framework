@@ -1,0 +1,42 @@
+catalogs:
+  sales:
+    reader_groups: [data-analysts]
+    tags: {sensitivity: confidential, finance: null}
+    landing_tags: {sensitivity: internal}
+    data_classification:
+      excluded_schemas: [landing]
+      auto_tagging: {class.email: true, class.name: false}
+    anomaly_detection:
+      gold: {excluded_tables: [tmp_orders], notify: [platform-alerts]}
+      silver: {}
+    access_requests: {emails: [sales-owners@example.com], url: "https://tickets.example.com/request"}
+    policies:
+      mask-pii:
+        type: COLUMN_MASK
+        to: [account users]
+        except: [data-engineers]
+        when: "hasTagValue('sensitivity', 'confidential')"
+        match_columns: [{alias: pii, condition: "hasTag('class.email')"}]
+        function: dev_governance.functions.mask_string
+        on_column: pii
+        using: [{constant: "4"}]
+      eu-rows:
+        type: ROW_FILTER
+        schema: gold
+        to: [data-analysts]
+        match_columns: [{alias: region, condition: "hasTagValue('sensitivity', 'internal')"}]
+        function: dev_governance.functions.region_filter
+        using: [{alias: region}]
+  ml: {}
+catalog_tags: {cost_center: "4711"}
+domains:
+  finance: {subtitle: Financial data, icon: {name: BANK, color: "#1B5E20"}, business_owners: [data-analysts], technical_owners: [data-engineers]}
+  finance/tax: {subtitle: Tax}
+received_shares:
+  partner_sales: {provider: partner-co, share: sales, reader_groups: [data-analysts], products: [sales]}
+connections:
+  mcp_tickets:
+    type: HTTP
+    product: sales
+    options: {host: "https://mcp.example.com", port: "443", base_path: /mcp, is_mcp_connection: "true"}
+    secret_options_version: 1

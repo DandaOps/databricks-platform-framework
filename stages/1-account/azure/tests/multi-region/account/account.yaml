@@ -1,0 +1,4 @@
+customer: pure                       # short lowercase name, used in resource names
+cloud: azure                         # azure | aws — the only place the cloud is set
+databricks_account_id: "00000000-0000-0000-0000-000000000000"
+state_storage_account: stpuretfstate # created by bootstrap

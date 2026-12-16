@@ -1,0 +1,7 @@
+enabled: false
+alias: pure-dev-lake
+workspace_cmk:
+  enabled: true
+  alias: pure-dev-workspace
+  managed_services: true
+  storage: true

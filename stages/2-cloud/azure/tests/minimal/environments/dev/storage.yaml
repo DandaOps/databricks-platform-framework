@@ -1,0 +1,2 @@
+lake_account_name: stpuredevlake  # 3-24 lowercase letters/digits, globally unique
+replication: ZRS

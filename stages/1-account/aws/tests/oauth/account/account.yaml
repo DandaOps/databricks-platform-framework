@@ -1,0 +1,9 @@
+customer: pure
+cloud: aws
+databricks_account_id: "00000000-0000-0000-0000-000000000000"
+state_storage_account: stpuretfstate
+state_bucket: pure-tfstate-111111111111
+region: eu-central-1
+disable_legacy_features: true
+personal_compute: DELEGATE
+bundles_budget_policies: true

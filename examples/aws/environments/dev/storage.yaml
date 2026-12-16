@@ -1,0 +1,8 @@
+root_bucket: pure-dev-dbw-root   # workspace root storage
+lake_bucket: pure-dev-lake       # Unity Catalog external location
+workspace_catalog_role: false     # storage configuration role: workspace catalog under <root>/unity-catalog/
+deny_insecure_transport: true     # lake + audit-log buckets deny non-TLS requests
+noncurrent_version_expiration_days: null   # lake: delete old object versions after N days (null keeps them)
+access_logs:
+  enabled: false                  # S3 server access logs of the root, lake and audit-log buckets
+  bucket: pure-dev-s3-access-logs

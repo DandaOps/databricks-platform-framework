@@ -1,0 +1,116 @@
+# Framework CI: formatting, module validation, stage validation + mocked tests, contract check.
+# No cloud credentials are used: every stage test runs against mock providers and examples/<cloud>.
+name: ci
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+    tags: ["v*"]
+  workflow_dispatch: {}
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  TF_IN_AUTOMATION: "true"
+  TF_INPUT: "false"
+jobs:
+  fmt:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: hashicorp/setup-terraform@b9cd54a3c349d3f38e8881555d616ced269862dd # v3.1.2
+        with:
+          terraform_version: 1.17.2
+          terraform_wrapper: false
+      - run: terraform fmt -check -recursive -diff
+
+  modules:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: hashicorp/setup-terraform@b9cd54a3c349d3f38e8881555d616ced269862dd # v3.1.2
+        with:
+          terraform_version: 1.17.2
+          terraform_wrapper: false
+      - name: validate every module
+        shell: bash
+        run: |
+          set -euo pipefail
+          for d in modules/*/*/; do
+            # Modules with provider configuration_aliases need the caller's providers:
+            # they are validated through the stages instead.
+            if grep -q configuration_aliases "$d"versions.tf; then echo "skip $d (validated by stages)"; continue; fi
+            echo "::group::$d"
+            terraform -chdir="$d" init -backend=false -input=false >/dev/null
+            terraform -chdir="$d" validate
+            echo "::endgroup::"
+          done
+
+  stages:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        root:
+          - stages/1-account/azure
+          - stages/1-account/aws
+          - stages/2-cloud/azure
+          - stages/2-cloud/aws
+          - stages/3-registration/azure
+          - stages/3-registration/aws
+          - stages/4-workspace/azure
+          - stages/4-workspace/aws
+    defaults:
+      run:
+        shell: bash
+        working-directory: ${{ matrix.root }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: hashicorp/setup-terraform@b9cd54a3c349d3f38e8881555d616ced269862dd # v3.1.2
+        with:
+          terraform_version: 1.17.2
+          terraform_wrapper: false
+      - run: terraform init -backend=false -input=false -lockfile=readonly
+      - run: terraform validate
+      - run: terraform test
+
+  contracts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.12"
+      - run: python scripts/check_contracts.py
+
+  # Every resource of the locked Databricks provider is classified in docs/provider-coverage.md.
+  provider-coverage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: databricks-platform-framework
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: DandaOps/databricks-bootstrap-framework
+          path: databricks-bootstrap-framework
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: DandaOps/databricks-asset-bundles-framework
+          path: databricks-asset-bundles-framework
+          persist-credentials: false
+      - name: provider documentation at the locked version
+        run: |
+          set -euo pipefail
+          v=$(sed -n '/databricks\/databricks"/,/}/s/^ *version *= *"\([^"]*\)".*/\1/p' \
+                databricks-platform-framework/stages/1-account/azure/.terraform.lock.hcl)
+          git clone --quiet --depth 1 --branch "v$v" https://github.com/databricks/terraform-provider-databricks "$RUNNER_TEMP/tpd"
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.12"
+      - run: python databricks-platform-framework/scripts/provider_coverage.py --docs "$RUNNER_TEMP/tpd/docs" --check

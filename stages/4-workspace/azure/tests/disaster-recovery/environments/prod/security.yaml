@@ -1,0 +1,28 @@
+workspace_access:
+  platform-admins: ADMIN
+  data-engineers: USER
+  data-analysts: USER
+entitlements:
+  data-analysts: {workspace_consume: true}
+workspace_conf:
+  enableTokensConfig: "true"
+token_users: [data-engineers]
+secret_scopes:
+  pure-prod:
+    key_vault: true
+    acls: {data-engineers: READ}
+    products: [sales]
+workspace_catalog:
+  lock: true
+  grants:
+    platform-admins: [ALL_PRIVILEGES]
+legacy:
+  default_catalog: prod_sales
+  disable_access: true
+  disable_dbfs: true
+aibi_embedding:
+  access_policy: ALLOW_APPROVED_DOMAINS
+  approved_domains: [portal.example.com]
+notification_destinations:
+  platform-alerts:
+    emails: [data-platform@example.com]

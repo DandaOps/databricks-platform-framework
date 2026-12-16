@@ -1,0 +1,19 @@
+vpc_cidr: 10.40.0.0/16
+azs: [eu-west-1a, eu-west-1b]
+private_subnets: [10.40.1.0/24, 10.40.2.0/24]
+nat_gateway: false
+vpc_endpoints:
+  enabled: true
+cross_account_policy: restricted
+privatelink:
+  enabled: true
+  service_names:
+    rest: com.amazonaws.vpce.eu-west-1.vpce-svc-081f78503812597f7
+    relay: com.amazonaws.vpce.eu-west-1.vpce-svc-08e5dfca9572c85c4
+  endpoint_subnets: [10.40.3.0/27, 10.40.4.0/27]
+  public_access: false
+  front_end: true
+flow_logs:
+  enabled: true
+  destination: cloud-watch-logs
+  retention_days: 30

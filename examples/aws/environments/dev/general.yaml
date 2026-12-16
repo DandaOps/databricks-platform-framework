@@ -1,0 +1,6 @@
+aws_account_id: "222222222222"
+region: eu-central-1
+tags:
+  customer: pure
+  environment: dev
+  managed-by: terraform

@@ -1,0 +1,5 @@
+metastores:
+  pure-westeurope:
+    region: westeurope
+    governance_env: prod
+    deployer_features: [connections, service_credentials, sharing]

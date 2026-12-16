@@ -1,0 +1,12 @@
+metastores:
+  pure-eu-central-1:
+    region: eu-central-1
+    governance_env: prod
+    deployer_features: [connections, service_credentials, sharing]
+    system_tables:
+      grants:
+        platform-admins: [billing, access, compute, lakeflow, query]
+    artifact_allowlist:
+      LIBRARY_JAR: [/Volumes/prod_shared/ops/jars/]
+    tag_policies:
+      cost-center: {values: [cc-100]}

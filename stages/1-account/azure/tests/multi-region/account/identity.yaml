@@ -1,0 +1,11 @@
+# Account-level groups (members are managed in your IdP / SCIM, not here).
+groups:
+  - platform-admins
+  - data-engineers
+  - data-analysts
+metastore_admins_group: metastore-admins
+# Extra service principals for integrations (CI principals come from bootstrap).
+service_principals: [adf-pure-prod]
+# Must match bootstrap: deployer-<id> and bundles-<product>-<env> are looked up by name.
+deployers: [account, dev, test, prod]
+products: [sales]

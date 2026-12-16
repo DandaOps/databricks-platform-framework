@@ -1,0 +1,22 @@
+# Managed disaster recovery (gated: Databricks enables it for the account; Mission Critical add-on on both
+# workspaces in the account console → Workspaces → Add-ons; Enterprise). The secondary environment is a
+# normal environment in another region with its own metastore (no catalogs named like the replicated ones).
+# Set enabled: true in BOTH environments, primary: only in the secondary — its 3-registration creates
+# the stable URL and the failover group after stages 2–4 of both environments ran.
+# Cloud side: partner below (both environments) — the other environment's Unity Catalog role
+# <customer>-<partner>-unity-catalog reads this lake (bucket + key policy), this role reads the partner
+# lake, and 4-workspace registers the partner bucket as an external location with the same credential
+# (server-side copy needs one IAM role per metastore). Bucket policies that restrict network access must
+# allow the other region's serverless; replication over PrivateLink needs Databricks enablement on AWS.
+disaster_recovery:
+  enabled: false
+  primary: null                       # secondary only: environment to protect (initial primary)
+  replicate_workspace_assets: true    # notebooks, jobs, warehouses, … (needed for bundles and stable URLs)
+  stable_url: true                    # account-level URL + stable workspace ID that follows the primary
+  catalogs: []                        # products of the primary to replicate: <primary>_<product> (empty = assets only)
+  replica_prefix: null                # path in this lake for replicated data (null = replica-<primary>/)
+  partner:                            # the other environment of the pair (both files name each other)
+    environment: null
+    aws_account_id: null              # its AWS account (string)
+    lake_bucket: null                 # its storage.yaml lake_bucket
+    kms_key_arn: null                 # its lake KMS key ARN after its 2-cloud (null = SSE-S3)

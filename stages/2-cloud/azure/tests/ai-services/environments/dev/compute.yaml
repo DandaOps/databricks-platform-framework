@@ -1,0 +1,11 @@
+# Cluster policy bundles-<product>: bundles choose sizes within these limits.
+policies:
+  sales:
+    node_types: [Standard_D4ds_v5, Standard_D8ds_v5]
+    max_workers: 2
+    user_groups: [data-engineers]
+warehouses:
+  wh-pure-dev:
+    size: 2X-Small
+    max_clusters: 1
+    user_groups: [data-analysts, data-engineers]

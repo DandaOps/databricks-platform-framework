@@ -1,0 +1,8 @@
+enabled: false                   # SSE-KMS for the lake bucket (UC role gets decrypt)
+alias: pure-test-lake
+# Workspace customer-managed key (Enterprise tier). IRREVERSIBLE once the workspace uses it.
+workspace_cmk:
+  enabled: false
+  alias: pure-test-workspace
+  managed_services: true          # notebooks, secrets, queries in the control plane
+  storage: true                   # root bucket (DBFS) + cluster EBS volumes (CLASSIC only)

@@ -1,0 +1,25 @@
+workspace_name: dbw-pure-prod
+sku: premium
+# Private Link. back_end: classic compute → control plane through a databricks_ui_api endpoint
+# (NoAzureDatabricksRules). front_end: users through the same endpoint in this VNet (peering / hub
+# transit is out of scope). browser_authentication: SSO endpoint (needs front_end, one per region).
+# public_network_access: false needs back_end and a CI runner inside the network (cicd.yaml runner).
+private_link:
+  back_end: true
+  front_end: true
+  browser_authentication: true
+  public_network_access: false
+# Workspace (DBFS root) storage account; name and sku apply at creation only.
+workspace_storage:
+  firewall: true                    # access connector + dfs/blob private endpoints
+  name: dbstorepureprod                           # null = Azure picks the name
+  sku: Standard_ZRS
+  infrastructure_encryption: true   # changing it recreates the workspace
+# Enhanced security & compliance; the compliance security profile cannot be disabled once enabled.
+compliance:
+  compliance_security_profile: true
+  standards: [HIPAA, PCI_DSS]                      # e.g. [HIPAA, PCI_DSS]
+  enhanced_security_monitoring: true
+  automatic_cluster_update: true
+metastore: pure-westeurope           # key in account/metastores.yaml
+metastore_auto_assigned: false  # true if Databricks already attached it

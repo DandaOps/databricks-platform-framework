@@ -1,0 +1,9 @@
+workspace_name: dbw-pure-dr
+pricing_tier: ENTERPRISE
+metastore: pure-eu-west-1
+compute_mode: CLASSIC
+restrict_workspace_admins: true
+network_policy: null
+serverless:
+  ncc: false
+  private_endpoints: false

@@ -1,0 +1,5 @@
+# One catalog per product: dev_<product>, ISOLATED to this workspace,
+# with schema landing + volume files (ADF writes, DAB file-arrival triggers read).
+catalogs:
+  sales:
+    reader_groups: [data-analysts]

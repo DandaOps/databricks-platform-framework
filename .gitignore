@@ -1,0 +1,19 @@
+# Terraform working files (lock files of the stage roots ARE committed)
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+tfplan
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraformrc
+terraform.rc
+*.tfvars
+!tests/**/*.tfvars
+# Modules are not roots: no lock file
+modules/**/.terraform.lock.hcl
+__pycache__/

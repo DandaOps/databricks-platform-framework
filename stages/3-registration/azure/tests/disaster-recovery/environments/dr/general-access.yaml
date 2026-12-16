@@ -1,0 +1,5 @@
+general_access:
+  enabled: true
+  private_link_service_id: /subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/prod-northeurope-general-access/providers/Microsoft.Network/privateLinkServices/general-access-northeurope
+  account_host: pure.azuredatabricks.net
+  resource_guid: 44444444-4444-4444-4444-444444444444

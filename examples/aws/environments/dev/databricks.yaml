@@ -1,0 +1,11 @@
+workspace_name: dbw-pure-dev
+pricing_tier: ENTERPRISE
+metastore: pure-eu-central-1
+compute_mode: CLASSIC     # CLASSIC (customer VPC, root bucket) | SERVERLESS (no VPC/root bucket/cross-account role)
+# Read by 3-registration (account-level settings of this workspace):
+restrict_workspace_admins: true   # workspace admins cannot create PATs for / run jobs as other principals
+disable_gov_tag_creation: null    # true = workspace admins cannot create governed tags (Public Preview; needs restrict_workspace_admins)
+network_policy: null              # serverless egress policy name from account/network-policies.yaml (null = default-policy)
+serverless:
+  ncc: false                      # network connectivity config bound to this workspace
+  private_endpoints: false        # NCC private endpoint rule to the lake bucket (Public Preview on AWS)

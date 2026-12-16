@@ -1,0 +1,5 @@
+general_access:
+  enabled: true
+  service_name: com.amazonaws.vpce.eu-central-1.vpce-svc-00000000000000000
+  account_host: pure.databricks.com
+  allowed_cidrs: [10.30.0.0/16, 10.0.0.0/8]

@@ -1,0 +1,5 @@
+aws_account_id: "555555555555"
+region: eu-west-1
+tags:
+  customer: pure
+  environment: dr

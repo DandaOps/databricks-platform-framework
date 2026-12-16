@@ -1,0 +1,52 @@
+regional_endpoints: true
+policies:
+  sales:
+    node_types: [m6gd.large, m6gd.xlarge]
+    max_workers: 4
+    max_clusters_per_user: 2
+    interactive:
+      enabled: true
+      user_groups: [data-engineers]
+      autotermination_minutes: 30
+      autotermination_max_minutes: 120
+  ml:
+    node_types: [m6gd.large, m6gd.xlarge]
+    max_workers: 2
+    policy_family_id: job-cluster
+instance_pools:
+  small:
+    node_type: m6gd.large
+    max_capacity: 5
+    products: [sales]
+    user_groups: [data-engineers]
+warehouses:
+  wh-shared:
+    size: 2X-Small
+    warehouse_type: PRO
+    enable_photon: true
+    tags: {cost-center: cc-100}
+    user_groups: [data-analysts]
+    products: [sales, ml]
+  wh-classic:
+    serverless: false
+    warehouse_type: CLASSIC
+    spot_instance_policy: RELIABILITY_OPTIMIZED
+serverless_compute:
+  interactive_groups: [data-engineers]
+  automated_groups: [data-engineers]
+base_environments:
+  analytics-cpu:
+    display_name: Analytics
+    filepath: /Volumes/prod_sales/landing/files/environments/analytics.yaml
+  training-gpu:
+    filepath: /Workspace/Platform/environments/training.yml
+    type: GPU
+default_base_environment:
+  cpu: analytics-cpu
+  gpu: null
+sql_global_config:
+  enabled: true
+  security_policy: DATA_ACCESS_CONTROL
+  sql_config_params:
+    ANSI_MODE: true
+    TIMEZONE: UTC

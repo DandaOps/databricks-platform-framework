@@ -1,0 +1,7 @@
+metastores:
+  pure-westeurope:
+    region: westeurope
+    governance_env: prod
+  pure-northeurope:
+    region: northeurope
+    governance_env: dr

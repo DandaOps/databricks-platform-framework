@@ -1,0 +1,33 @@
+# Account-level groups (members are managed in your IdP / SCIM, not here).
+groups:
+  - platform-admins
+  - data-engineers
+  - data-analysts
+metastore_admins_group: metastore-admins
+# Extra service principals for integrations (CI principals come from bootstrap).
+service_principals: [adf-pure-prod]
+# Must match bootstrap: deployer-<id> and bundles-<product>-<env> are looked up by name.
+deployers: [account, dev, test, prod]
+products: [sales]
+federation_policies:
+  corporate-idp:
+    issuer: https://idp.example.com/oauth2/default
+    audiences: [databricks]
+    description: Corporate IdP tokens
+  ci-idp:
+    issuer: https://token.actions.githubusercontent.com
+oauth_apps:
+  tableau:
+    redirect_urls: [http://localhost:55555/Callback]
+    scopes: [sql, offline_access]
+    access_token_ttl_in_minutes: 60
+    refresh_token_ttl_in_minutes: 1440
+  dbt-local:
+    redirect_urls: [http://localhost:8020]
+visibility_filters:
+  platform-groups:
+    regex: "(platform-admins|data-engineers|data-analysts|metastore-admins)"
+  data-prefix:
+    prefix: data-
+  finance:
+    external_id: 22222222-2222-2222-2222-222222222222

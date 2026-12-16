@@ -1,0 +1,5 @@
+metastores:
+  pure-westeurope:
+    region: westeurope
+  pure-northeurope:
+    region: northeurope

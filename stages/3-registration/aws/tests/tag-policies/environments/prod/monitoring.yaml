@@ -1,0 +1,3 @@
+log_delivery:
+  enabled: true
+  bucket: pure-dev-audit-logs

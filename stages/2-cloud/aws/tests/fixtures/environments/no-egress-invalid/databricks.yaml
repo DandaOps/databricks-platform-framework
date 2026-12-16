@@ -1,0 +1,4 @@
+workspace_name: dbw-pure-dev
+pricing_tier: ENTERPRISE
+metastore: pure-eu-central-1
+compute_mode: CLASSIC

@@ -1,0 +1,5 @@
+workspace_access:
+  platform-admins: ADMIN
+notification_destinations:
+  platform-alerts:
+    emails: [data-platform@example.com]

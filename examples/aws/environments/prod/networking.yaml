@@ -1,0 +1,22 @@
+vpc_cidr: 10.30.0.0/16
+azs: [eu-central-1a, eu-central-1b]
+private_subnets: [10.30.1.0/24, 10.30.2.0/24]   # at least 2 AZs (Databricks requirement)
+nat_gateway: true                        # egress for classic compute
+public_subnet: 10.30.0.0/24
+vpc_endpoints:
+  enabled: true                         # S3 gateway + STS + Kinesis interface endpoints
+cross_account_policy: restricted       # restricted (scoped to this account/region/VPC/SG) | customer
+# Back-end PrivateLink (Enterprise tier): workspace REST API + SCC relay endpoints in dedicated subnets.
+# nat_gateway: false (no egress) requires privatelink.enabled and vpc_endpoints.enabled.
+privatelink:
+  enabled: false
+  service_names:                        # regional, docs.databricks.com/aws/en/resources/ip-domain-region
+    rest: com.amazonaws.vpce.eu-central-1.vpce-svc-081f78503812597f7
+    relay: com.amazonaws.vpce.eu-central-1.vpce-svc-08e5dfca9572c85c4
+  endpoint_subnets: [10.30.3.0/27, 10.30.4.0/27]   # one per AZ (same order as azs)
+  public_access: true                   # keep true while CI runs on GitHub-hosted runners (public network)
+  front_end: false                      # users/CI reach the workspace through the REST endpoint in this VPC
+flow_logs:
+  enabled: false                        # VPC flow logs
+  destination: cloud-watch-logs         # cloud-watch-logs (log group created) | s3 (existing bucket: s3_bucket_arn)
+  retention_days: 90

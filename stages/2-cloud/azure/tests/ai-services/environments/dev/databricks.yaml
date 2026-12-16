@@ -1,0 +1,7 @@
+workspace_name: dbw-pure-dev
+sku: premium
+private_link: false                    # front-end private endpoint (databricks_ui_api), no public access
+metastore: pure-westeurope           # key in account/metastores.yaml
+metastore_auto_assigned: true  # true if Databricks already attached it
+azure_openai_accounts:
+  - /subscriptions/22222222-2222-2222-2222-222222222222/resourceGroups/rg-pure-dev-ai/providers/Microsoft.CognitiveServices/accounts/oai-pure-dev

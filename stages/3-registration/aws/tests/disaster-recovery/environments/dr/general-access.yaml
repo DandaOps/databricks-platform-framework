@@ -1,0 +1,4 @@
+general_access:
+  enabled: true
+  service_name: com.amazonaws.vpce.eu-west-1.vpce-svc-00000000000000000
+  account_host: pure.databricks.com

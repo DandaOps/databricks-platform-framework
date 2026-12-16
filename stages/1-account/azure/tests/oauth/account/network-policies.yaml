@@ -1,0 +1,9 @@
+network_policies:
+  restricted:
+    restriction_mode: RESTRICTED_ACCESS
+    enforcement_mode: DRY_RUN
+    allowed_domains: [pypi.org, files.pythonhosted.org]
+    allowed_storage:
+      - {type: AZURE_STORAGE, azure_storage_account: stpureshared, azure_storage_service: dfs}
+  open:
+    restriction_mode: FULL_ACCESS

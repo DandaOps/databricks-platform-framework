@@ -1,0 +1,3 @@
+root_bucket: pure-dr-dbw-root
+lake_bucket: pure-dr-lake
+workspace_catalog_role: false

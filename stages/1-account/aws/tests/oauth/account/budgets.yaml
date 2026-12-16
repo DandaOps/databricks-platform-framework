@@ -1,0 +1,7 @@
+budgets:
+  sales-monthly:
+    amount_usd: 1000
+    emails: [finops@example.com]
+    tags:
+      product: [sales]
+    workspace_ids: [3333333333333333]

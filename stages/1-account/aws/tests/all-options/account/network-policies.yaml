@@ -1,0 +1,9 @@
+network_policies:
+  restricted:
+    restriction_mode: RESTRICTED_ACCESS
+    enforcement_mode: DRY_RUN
+    allowed_domains: [pypi.org, files.pythonhosted.org]
+    allowed_storage:
+      - {type: AWS_S3, bucket_name: pure-shared-data, region: eu-central-1}
+  open:
+    restriction_mode: FULL_ACCESS

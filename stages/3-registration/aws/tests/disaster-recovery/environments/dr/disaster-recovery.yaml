@@ -1,0 +1,7 @@
+disaster_recovery:
+  enabled: true
+  primary: prod
+  replicate_workspace_assets: true
+  stable_url: true
+  catalogs: [sales]
+  replica_prefix: null

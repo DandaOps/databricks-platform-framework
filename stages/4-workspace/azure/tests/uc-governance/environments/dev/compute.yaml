@@ -1,0 +1,5 @@
+policies:
+  sales:
+    node_types: [Standard_D4ds_v5]
+    max_workers: 2
+warehouses: {}

@@ -1,0 +1,8 @@
+root_bucket: pure-dev-dbw-root
+lake_bucket: pure-dev-lake
+workspace_catalog_role: true
+deny_insecure_transport: true
+noncurrent_version_expiration_days: 30
+access_logs:
+  enabled: true
+  bucket: pure-dev-s3-access-logs

@@ -1,0 +1,8 @@
+disaster_recovery:
+  enabled: true
+  primary: null
+  partner:
+    environment: dr
+    aws_account_id: "555555555555"
+    lake_bucket: pure-dr-lake
+    kms_key_arn: arn:aws:kms:eu-west-1:555555555555:key/55555555-5555-5555-5555-555555555555

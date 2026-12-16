@@ -1,0 +1,10 @@
+metastores:
+  pure-westeurope:
+    region: westeurope
+    governance_env: prod
+    deployer_features: [providers, connections]
+    tag_policies:
+      sensitivity: {description: Data sensitivity, values: [public, internal, confidential]}
+      finance: {description: Finance domain}
+      finance/tax: {description: Tax subdomain}
+      cost_center: {description: Cost center}

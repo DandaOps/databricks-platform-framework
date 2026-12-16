@@ -1,0 +1,15 @@
+# Account groups → this workspace (ADMIN | USER).
+workspace_access:
+  platform-admins: ADMIN
+  data-engineers: USER
+  data-analysts: USER
+ip_access_lists: {}
+workspace_conf:
+  enableTokensConfig: "true"
+  maxTokenLifetimeDays: "90"
+# Key Vault-backed scope (requires key-vault.yaml enabled: true).
+secret_scopes:
+  pure-dev:
+    key_vault: true
+    acls:
+      data-engineers: READ

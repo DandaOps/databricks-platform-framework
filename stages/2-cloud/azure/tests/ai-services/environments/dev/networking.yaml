@@ -1,0 +1,6 @@
+vnet_cidr: 10.10.0.0/16
+public_subnet: 10.10.1.0/24          # Databricks host subnet (delegated)
+private_subnet: 10.10.2.0/24         # Databricks container subnet (delegated)
+private_endpoints:
+  enabled: false                     # storage + key vault private endpoints and DNS zones
+  subnet: 10.10.3.0/24

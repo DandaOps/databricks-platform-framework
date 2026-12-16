@@ -1,0 +1,4 @@
+# One metastore per region. Workspaces reference it by name in databricks.yaml.
+metastores:
+  pure-westeurope:
+    region: westeurope

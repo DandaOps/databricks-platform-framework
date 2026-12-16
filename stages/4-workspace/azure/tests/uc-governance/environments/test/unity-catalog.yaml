@@ -1,0 +1,6 @@
+# Negative case: value outside the tag policy; received share named like a product catalog.
+catalogs:
+  sales:
+    tags: {sensitivity: secret}
+received_shares:
+  sales: {provider: partner-co, share: sales}

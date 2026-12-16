@@ -1,0 +1,9 @@
+workspace_name: dbw-pure-dev
+sku: premium
+metastore: pure-westeurope
+metastore_auto_assigned: false
+restrict_workspace_admins: true
+network_policy: restricted
+serverless:
+  ncc: true
+  private_endpoints: true

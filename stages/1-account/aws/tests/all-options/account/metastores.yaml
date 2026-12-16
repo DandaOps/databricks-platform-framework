@@ -1,0 +1,8 @@
+metastores:
+  pure-eu-central-1:
+    region: eu-central-1
+    governance_env: prod
+    delta_sharing:
+      scope: INTERNAL_AND_EXTERNAL
+      token_lifetime_seconds: 86400
+      organization_name: pure

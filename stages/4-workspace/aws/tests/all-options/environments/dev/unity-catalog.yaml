@@ -1,0 +1,30 @@
+catalogs:
+  sales:
+    reader_groups: [data-analysts]
+    owner: platform-admins
+    predictive_optimization: ENABLE
+    bindings:
+      "4444444444444444": READ_ONLY
+bundles_privileges: [USE_CATALOG, USE_SCHEMA, CREATE_SCHEMA, CREATE_TABLE, CREATE_MODEL, CREATE_MATERIALIZED_VIEW, SELECT, MODIFY]
+reader_privileges: [USE_CATALOG, USE_SCHEMA, SELECT, READ_VOLUME, EXECUTE]
+browse_principals: [account users]
+lake_bindings: ["4444444444444444"]
+file_events: true
+service_credentials:
+  events:
+    products: [sales]
+    aws_policy_arns: [arn:aws:iam::aws:policy/AmazonSQSReadOnlyAccess]
+connections:
+  crm:
+    type: POSTGRESQL
+    options: {host: crm.example.internal, port: "5432"}
+    secret_options_version: 1
+    users: [data-engineers]
+    foreign_catalogs:
+      crm: {options: {database: crm}, reader_groups: [data-analysts], products: [sales]}
+sharing:
+  shares:
+    sales-gold: {schemas: [dev_sales.gold], tables: [dev_sales.landing.orders], recipients: [partner]}
+  recipients:
+    partner: {sharing_identifier: "aws:eu-central-1:00000000-0000-0000-0000-000000000000"}
+object_tagging: true

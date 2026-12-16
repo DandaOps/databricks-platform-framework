@@ -1,0 +1,4 @@
+log_analytics:
+  enabled: false
+  name: log-pure-dev
+  retention_days: 30

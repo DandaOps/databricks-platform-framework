@@ -1,0 +1,15 @@
+lake_account_name: stpureprodlake  # 3-24 lowercase letters/digits, globally unique
+replication: ZRS
+# Managed file events (access connector: Storage Queue Data Contributor + Storage Account Contributor on
+# the lake, EventGrid EventSubscription Contributor on the resource group). DAB file-arrival triggers rely on it.
+file_events: true
+access_connector_identity: UserAssigned  # SystemAssigned | UserAssigned
+infrastructure_encryption: true     # double encryption at rest; changing it recreates the account
+soft_delete:
+  blob_days: 7                    # 1-365, null = off (soft-deleted Delta files keep costing)
+  container_days: 7
+lifecycle_rules:
+  landing-expiry:
+    prefixes: [lake/landing/]
+    cool_after_days: 30
+    delete_after_days: 90                  # <name>: { prefixes: [lake/landing/], cool_after_days, cold_after_days, delete_after_days }

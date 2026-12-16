@@ -1,0 +1,13 @@
+# Reviewed exceptions (trivy config, HIGH/CRITICAL)
+
+# AWS-0104: egress to 0.0.0.0/0 on the workspace security group.
+# Required by Databricks for customer-managed VPCs: TCP 443, 3306, 6666, 8443-8451
+# (docs.databricks.com/aws/en/security/network/classic/customer-managed-vpc). Only those ports are opened.
+AWS-0104
+
+# AZU-0012 / AZU-0013: storage account / Key Vault default network action.
+# With private endpoints disabled (default), GitHub-hosted runners and Databricks must reach them publicly;
+# authentication is Entra-only (shared keys disabled). With `private_endpoints: true` the default action is Deny
+# (trusted Azure services and the Databricks access connector are allowed).
+AZU-0012
+AZU-0013
